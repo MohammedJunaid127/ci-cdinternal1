@@ -1,20 +1,24 @@
-import java.util.Scanner;
+package com.example;
 
-class Bill {
-    public static void main(String[] args) { // Fixed: Capital 'S' in String
-        Scanner sc = new Scanner(System.in);
-        
-        System.out.print("Enter units: "); // Added a prompt
-        int units = sc.nextInt();
-        int bill;
-        
-        if (units <= 100) {
-            bill = units * 1;
-        } else {
-            bill = units * 2;
+public class ElectricityBill {
+
+    public static int calculateBill(int units) {
+        if (units <= 100) return units * 1;
+        else if (units <= 200) return (100 * 1) + (units - 100) * 2;
+        else return (100 * 1) + (100 * 2) + (units - 200) * 3;
+    }
+
+    public static void main(String[] args) {
+
+        if (args.length == 0) {
+            System.out.println("Please provide units as argument");
+            return;
         }
-        
-        System.out.print("Total Bill: " + bill);
+
+        int units = Integer.parseInt(args[0]);
+        int bill = calculateBill(units);
+
+        System.out.println("Units: " + units);
+        System.out.println("Total Bill: ₹" + bill);
     }
 }
-

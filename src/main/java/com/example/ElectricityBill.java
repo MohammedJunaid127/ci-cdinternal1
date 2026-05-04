@@ -1,33 +1,24 @@
 package com.example;
 
-import java.util.Scanner;
-
 public class ElectricityBill {
 
     public static int calculateBill(int units) {
-        int bill = 0;
-
-        if (units <= 100) {
-            bill = units * 1;
-        } else if (units <= 200) {
-            bill = (100 * 1) + (units - 100) * 2;
-        } else {
-            bill = (100 * 1) + (100 * 2) + (units - 200) * 3;
-        }
-
-        return bill;
+        if (units <= 100) return units * 1;
+        else if (units <= 200) return (100 * 1) + (units - 100) * 2;
+        else return (100 * 1) + (100 * 2) + (units - 200) * 3;
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter units consumed: ");
-        int units = scanner.nextInt();
+        if (args.length == 0) {
+            System.out.println("Please provide units as argument");
+            return;
+        }
 
-        int totalBill = calculateBill(units);
+        int units = Integer.parseInt(args[0]);
+        int bill = calculateBill(units);
 
-        System.out.println("Total Electricity Bill: ₹" + totalBill);
-
-        scanner.close();
+        System.out.println("Units: " + units);
+        System.out.println("Total Bill: ₹" + bill);
     }
 }
